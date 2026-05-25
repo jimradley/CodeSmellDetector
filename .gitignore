@@ -1,0 +1,5 @@
+# Claude Code local settings (machine-specific, never commit)
+.claude/
+
+# Rider / JetBrains IDE
+.idea/

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="CodeSmellDetector.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CodeSmellDetector"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel Spacing="20" Width="560">
+
+            <TextBlock Text="C# Code Smell Detector"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Powered by Semantic Kernel + GPT-4o"
+                       FontSize="12"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       HorizontalAlignment="Center"/>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="File or folder path:" FontSize="14"/>
+                <TextBox x:Name="FilePathBox"
+                         PlaceholderText="e.g. C:\MyProject\Services\OrderService.cs  or  C:\MyProject\Services"
+                         FontSize="14"/>
+            </StackPanel>
+
+            <Button x:Name="AnalyzeButton"
+                    Content="Detect Code Smells"
+                    Click="AnalyzeButton_Click"
+                    HorizontalAlignment="Center"
+                    Style="{StaticResource AccentButtonStyle}"/>
+
+            <ProgressRing x:Name="LoadingRing"
+                          IsActive="False"
+                          HorizontalAlignment="Center"/>
+
+            <TextBlock x:Name="ToolCallStatus"
+                       FontSize="12"
+                       FontFamily="Consolas"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       TextWrapping="Wrap"
+                       Visibility="Collapsed"/>
+
+            <RichTextBlock x:Name="ResultText"
+                           TextWrapping="Wrap"
+                           FontSize="14"
+                           LineHeight="22"/>
+
+        </StackPanel>
+    </Grid>
+</Page>
